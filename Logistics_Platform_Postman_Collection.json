@@ -1,0 +1,170 @@
+{
+  "info": {
+    "_postman_id": "8cff821a-b649-2b13-d35a-1392b374312f",
+    "name": "Multi-Courier Integration Platform API",
+    "description": "Postman collection covering all unified endpoints of the Multi-Courier Integration Platform logistics system. Out of the box, it is configured for local development.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Shipment (Single)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courier_partner\": \"urbanebolt\",\n  \"orderId\": \"ORD-TEST-1001\",\n  \"declaredValue\": 1500,\n  \"collectableValue\": 0,\n  \"serviceType\": \"NDD\",\n  \"payMode\": \"PPD\",\n  \"pieces\": 1,\n  \"weight\": 1.2,\n  \"dimensions\": {\n    \"height\": 10,\n    \"length\": 15,\n    \"breadth\": 10\n  },\n  \"itemDescription\": \"E-Commerce Electronics\",\n  \"itemQuantity\": 1,\n  \"invoiceNumber\": \"INV-2026-001\",\n  \"invoiceDate\": \"2026-06-01\",\n  \"invoiceValue\": 1500,\n  \"shipper\": {\n    \"name\": \"Delhi Supplier Warehouse\",\n    \"email\": \"delhi.wh@retailer.com\",\n    \"mobile\": \"9876543210\",\n    \"address\": \"Building 4, Sector 15, Industrial Area\",\n    \"city\": \"Govindpura\",\n    \"state\": \"BHOPAL\",\n    \"country\": \"INDIA\",\n    \"pincode\": \"122017\"\n  },\n  \"recipient\": {\n    \"name\": \"Jitesh Kumar\",\n    \"email\": \"jitesh@gmail.com\",\n    \"mobile\": \"8320226438\",\n    \"address\": \"Flat 302, Om Nagar Society, Sumbhal\",\n    \"city\": \"Surat\",\n    \"state\": \"GUJRAT\",\n    \"country\": \"INDIA\",\n    \"pincode\": \"122001\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Shipment (Mock Courier)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courier_partner\": \"mockcourier\",\n  \"orderId\": \"ORD-MOCK-2002\",\n  \"declaredValue\": 500,\n  \"collectableValue\": 500,\n  \"serviceType\": \"SDD\",\n  \"payMode\": \"COD\",\n  \"pieces\": 1,\n  \"weight\": 0.8,\n  \"dimensions\": {\n    \"height\": 8,\n    \"length\": 12,\n    \"breadth\": 8\n  },\n  \"itemDescription\": \"E-Commerce Apparel\",\n  \"itemQuantity\": 1,\n  \"invoiceNumber\": \"INV-2026-002\",\n  \"invoiceDate\": \"2026-06-01\",\n  \"invoiceValue\": 500,\n  \"shipper\": {\n    \"name\": \"Delhi Supplier Warehouse\",\n    \"email\": \"delhi.wh@retailer.com\",\n    \"mobile\": \"9876543210\",\n    \"address\": \"Building 4, Sector 15, Industrial Area\",\n    \"city\": \"Govindpura\",\n    \"state\": \"BHOPAL\",\n    \"country\": \"INDIA\",\n    \"pincode\": \"122017\"\n  },\n  \"recipient\": {\n    \"name\": \"Aman Verma\",\n    \"email\": \"aman@gmail.com\",\n    \"mobile\": \"9911223344\",\n    \"address\": \"Sector 62, Noida\",\n    \"city\": \"Noida\",\n    \"state\": \"UTTAR PRADESH\",\n    \"country\": \"INDIA\",\n    \"pincode\": \"201301\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Shipment (Bulk Async)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orders\": [\n    {\n      \"courier_partner\": \"mockcourier\",\n      \"orderId\": \"ORD-BULK-3001\",\n      \"declaredValue\": 900,\n      \"collectableValue\": 0,\n      \"serviceType\": \"NDD\",\n      \"payMode\": \"PPD\",\n      \"pieces\": 1,\n      \"weight\": 1.0,\n      \"dimensions\": { \"height\": 10, \"length\": 10, \"breadth\": 10 },\n      \"itemDescription\": \"Books Set\",\n      \"itemQuantity\": 2,\n      \"invoiceNumber\": \"INV-B-301\",\n      \"invoiceDate\": \"2026-06-01\",\n      \"invoiceValue\": 900,\n      \"shipper\": {\n        \"name\": \"Warehouse Delhi\",\n        \"email\": \"wh@mail.com\",\n        \"mobile\": \"9876543210\",\n        \"address\": \"Phase 1, Okhla\",\n        \"city\": \"Delhi\",\n        \"state\": \"Delhi\",\n        \"country\": \"India\",\n        \"pincode\": \"110020\"\n      },\n      \"recipient\": {\n        \"name\": \"Ravi Sharma\",\n        \"email\": \"ravi@mail.com\",\n        \"mobile\": \"9899001122\",\n        \"address\": \"Sector 4, Dwarka\",\n        \"city\": \"Delhi\",\n        \"state\": \"Delhi\",\n        \"country\": \"India\",\n        \"pincode\": \"110075\"\n      }\n    },\n    {\n      \"courier_partner\": \"urbanebolt\",\n      \"orderId\": \"ORD-BULK-3002\",\n      \"declaredValue\": 100,\n      \"collectableValue\": 100,\n      \"serviceType\": \"SDD\",\n      \"payMode\": \"COD\",\n      \"pieces\": 1,\n      \"weight\": 0.5,\n      \"dimensions\": { \"height\": 5, \"length\": 5, \"breadth\": 5 },\n      \"itemDescription\": \"Pocket Diary\",\n      \"itemQuantity\": 1,\n      \"invoiceNumber\": \"INV-B-302\",\n      \"invoiceDate\": \"2026-06-01\",\n      \"invoiceValue\": 100,\n      \"shipper\": {\n        \"name\": \"Warehouse Delhi\",\n        \"email\": \"wh@mail.com\",\n        \"mobile\": \"9876543210\",\n        \"address\": \"Phase 1, Okhla\",\n        \"city\": \"Govindpura\",\n        \"state\": \"BHOPAL\",\n        \"country\": \"INDIA\",\n        \"pincode\": \"122017\"\n      },\n      \"recipient\": {\n        \"name\": \"Suresh Patel\",\n        \"email\": \"suresh@mail.com\",\n        \"mobile\": \"8822334455\",\n        \"address\": \"Ring Road, Surat\",\n        \"city\": \"Surat\",\n        \"state\": \"GUJRAT\",\n        \"country\": \"INDIA\",\n        \"pincode\": \"122001\"\n      }\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/orders/bulk",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "bulk"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Bulk Batch Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/orders/bulk/PASTE_BATCH_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "bulk",
+            "PASTE_BATCH_ID_HERE"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Track Shipment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/orders/ORD-TEST-1001/track",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "ORD-TEST-1001",
+            "track"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Shipment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/orders/ORD-TEST-1001/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "orders",
+            "ORD-TEST-1001",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
